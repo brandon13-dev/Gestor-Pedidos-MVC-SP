@@ -1,0 +1,70 @@
+# ============================================
+# CONFIGURACIÓN CON CREDENCIALES
+# ============================================
+
+# Ignorar Web.config en la raíz de UI
+/Gestor-Pedidos-SP/Web.config
+/Gestor-Pedidos-SP/web.config
+
+# Ignorar cualquier Web.config en subcarpetas EXCEPTO Views/web.config
+**/Web.config
+!Gestor-Pedidos-SP/Views/web.config
+
+# Ignorar App.config en TODOS los proyectos
+**/App.config
+**/app.config
+
+# Ignorar archivos de configuración local
+*.local.config
+*.local
+
+# ============================================
+# VISUAL STUDIO
+# ============================================
+
+# Archivos de usuario
+*.user
+*.suo
+*.vspscc
+*.vssscc
+
+# Carpeta .vs
+.vs/
+
+# ============================================
+# COMPILACIÓN Y DEPURACIÓN
+# ============================================
+
+# Carpetas de compilación
+bin/
+obj/
+Debug/
+Release/
+
+# Archivos de compilación
+*.dll
+*.exe
+*.pdb
+
+# ============================================
+# PAQUETES NUGET
+# ============================================
+
+packages/
+
+# ============================================
+# OTROS ARCHIVOS
+# ============================================
+
+# Archivos temporales
+*.tmp
+*.log
+*.cache
+
+# Archivos de respaldo
+*.bak
+*.backup
+
+# Archivos de sistema
+Thumbs.db
+Desktop.ini

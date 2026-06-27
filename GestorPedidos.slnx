@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Business/">
+    <Project Path="Business/Business.csproj" Id="542c0af0-6da5-4138-8ae6-d984b0b8a4f4" />
+  </Folder>
+  <Folder Name="/Data/">
+    <Project Path="Data/Data.csproj" Id="501ab32d-a5ec-4f46-82d3-3bb71f03fb74" />
+  </Folder>
+  <Folder Name="/Entity/">
+    <Project Path="Entity/Entity.csproj" Id="113cbbed-4b84-4d69-a2cc-dde819b22e0b" />
+  </Folder>
+  <Folder Name="/Web/">
+    <Project Path="Gestor-Pedidos-SP/Gestor-Pedidos-SP.csproj" Id="bf6d2b58-7f30-44bb-97cb-edfb51dee7c5" />
+  </Folder>
+</Solution>

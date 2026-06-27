@@ -1,0 +1,381 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="generacion38Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Clientes">
+          <Key>
+            <PropertyRef Name="ClientesId" />
+          </Key>
+          <Property Name="ClientesId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="100" />
+          <Property Name="Ciudad" Type="varchar" MaxLength="100" />
+          <Property Name="Estatus" Type="bit" />
+        </EntityType>
+        <EntityType Name="Pedidos">
+          <Key>
+            <PropertyRef Name="PedidoId" />
+          </Key>
+          <Property Name="PedidoId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Fecha" Type="smalldatetime" />
+          <Property Name="Total" Type="decimal" Precision="16" Scale="2" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="500" />
+          <Property Name="ClientesId" Type="int" />
+        </EntityType>
+        <Association Name="FK_Pedidos_Clientes">
+          <End Role="Clientes" Type="Self.Clientes" Multiplicity="0..1" />
+          <End Role="Pedidos" Type="Self.Pedidos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clientes">
+              <PropertyRef Name="ClientesId" />
+            </Principal>
+            <Dependent Role="Pedidos">
+              <PropertyRef Name="ClientesId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="agregar_cliente" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="nombre" Type="varchar" Mode="In" />
+          <Parameter Name="ciudad" Type="varchar" Mode="In" />
+          <Parameter Name="estatus" Type="bit" Mode="In" />
+        </Function>
+        <Function Name="agregar_pedido" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="fecha" Type="smalldatetime" Mode="In" />
+          <Parameter Name="total" Type="decimal" Mode="In" />
+          <Parameter Name="descripcion" Type="varchar" Mode="In" />
+          <Parameter Name="clientesId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="buscar_cliente" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="busqueda" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="buscar_pedido" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="busqueda" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="editar_cliente" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="clientesId" Type="int" Mode="In" />
+          <Parameter Name="nombre" Type="varchar" Mode="In" />
+          <Parameter Name="ciudad" Type="varchar" Mode="In" />
+          <Parameter Name="estatus" Type="bit" Mode="In" />
+        </Function>
+        <Function Name="editar_pedido" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="PedidoId" Type="int" Mode="In" />
+          <Parameter Name="fecha" Type="smalldatetime" Mode="In" />
+          <Parameter Name="total" Type="decimal" Mode="In" />
+          <Parameter Name="descripcion" Type="varchar" Mode="In" />
+          <Parameter Name="clientesId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="eliminar_pedido" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="PedidoID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="generar_reporte" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="fechaInicial" Type="smalldatetime" Mode="In" />
+          <Parameter Name="fechaFinal" Type="smalldatetime" Mode="In" />
+        </Function>
+        <Function Name="obtener_cliente_por_id" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="clientesId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="obtener_clientes" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="obtener_pedido_por_id" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="PedidoId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="obtener_pedidos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <EntityContainer Name="generacion38ModelStoreContainer">
+          <EntitySet Name="Clientes" EntityType="Self.Clientes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Pedidos" EntityType="Self.Pedidos" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Pedidos_Clientes" Association="Self.FK_Pedidos_Clientes">
+            <End Role="Clientes" EntitySet="Clientes" />
+            <End Role="Pedidos" EntitySet="Pedidos" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="generacion38Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="PedidosClientesEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Clientes" EntityType="generacion38Model.Clientes" />
+          <EntitySet Name="Pedidos" EntityType="generacion38Model.Pedidos" />
+          <AssociationSet Name="FK_Pedidos_Clientes" Association="generacion38Model.FK_Pedidos_Clientes">
+            <End Role="Clientes" EntitySet="Clientes" />
+            <End Role="Pedidos" EntitySet="Pedidos" />
+          </AssociationSet>
+          <FunctionImport Name="agregar_cliente">
+            <Parameter Name="nombre" Mode="In" Type="String" />
+            <Parameter Name="ciudad" Mode="In" Type="String" />
+            <Parameter Name="estatus" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="agregar_pedido">
+            <Parameter Name="fecha" Mode="In" Type="DateTime" />
+            <Parameter Name="total" Mode="In" Type="Decimal" />
+            <Parameter Name="descripcion" Mode="In" Type="String" />
+            <Parameter Name="clientesId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="buscar_cliente" ReturnType="Collection(generacion38Model.buscar_cliente_Result)">
+          <Parameter Name="busqueda" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="buscar_pedido" ReturnType="Collection(generacion38Model.buscar_pedido_Result)">
+          <Parameter Name="busqueda" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="editar_cliente">
+            <Parameter Name="clientesId" Mode="In" Type="Int32" />
+            <Parameter Name="nombre" Mode="In" Type="String" />
+            <Parameter Name="ciudad" Mode="In" Type="String" />
+            <Parameter Name="estatus" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="editar_pedido">
+            <Parameter Name="PedidoId" Mode="In" Type="Int32" />
+            <Parameter Name="fecha" Mode="In" Type="DateTime" />
+            <Parameter Name="total" Mode="In" Type="Decimal" />
+            <Parameter Name="descripcion" Mode="In" Type="String" />
+            <Parameter Name="clientesId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="eliminar_pedido">
+          <Parameter Name="PedidoID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="generar_reporte" ReturnType="Collection(generacion38Model.generar_reporte_Result)">
+            <Parameter Name="fechaInicial" Mode="In" Type="DateTime" />
+            <Parameter Name="fechaFinal" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="obtener_cliente_por_id" ReturnType="Collection(generacion38Model.obtener_cliente_por_id_Result)">
+          <Parameter Name="clientesId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="obtener_clientes" ReturnType="Collection(generacion38Model.obtener_clientes_Result)" />
+          <FunctionImport Name="obtener_pedido_por_id" ReturnType="Collection(generacion38Model.obtener_pedido_por_id_Result)">
+          <Parameter Name="PedidoId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="obtener_pedidos" ReturnType="Collection(generacion38Model.obtener_pedidos_Result)" />
+        </EntityContainer>
+        <EntityType Name="Clientes">
+          <Key>
+            <PropertyRef Name="ClientesId" />
+          </Key>
+          <Property Name="ClientesId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Ciudad" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Estatus" Type="Boolean" />
+          <NavigationProperty Name="Pedidos" Relationship="generacion38Model.FK_Pedidos_Clientes" FromRole="Clientes" ToRole="Pedidos" />
+        </EntityType>
+        <EntityType Name="Pedidos">
+          <Key>
+            <PropertyRef Name="PedidoId" />
+          </Key>
+          <Property Name="PedidoId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Fecha" Type="DateTime" Precision="0" />
+          <Property Name="Total" Type="Decimal" Precision="16" Scale="2" />
+          <Property Name="Descripcion" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ClientesId" Type="Int32" />
+          <NavigationProperty Name="Clientes" Relationship="generacion38Model.FK_Pedidos_Clientes" FromRole="Pedidos" ToRole="Clientes" />
+        </EntityType>
+        <Association Name="FK_Pedidos_Clientes">
+          <End Type="generacion38Model.Clientes" Role="Clientes" Multiplicity="0..1" />
+          <End Type="generacion38Model.Pedidos" Role="Pedidos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clientes">
+              <PropertyRef Name="ClientesId" />
+            </Principal>
+            <Dependent Role="Pedidos">
+              <PropertyRef Name="ClientesId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <ComplexType Name="buscar_cliente_Result">
+          <Property Type="Int32" Name="ClientesId" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Ciudad" Nullable="true" MaxLength="100" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="buscar_pedido_Result">
+          <Property Type="Int32" Name="PedidoId" Nullable="false" />
+          <Property Type="DateTime" Name="Fecha" Nullable="true" Precision="16" />
+          <Property Type="Decimal" Name="Total" Nullable="true" Precision="16" Scale="2" />
+          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="ClientesId" Nullable="true" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Ciudad" Nullable="true" MaxLength="100" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="generar_reporte_Result">
+          <Property Type="Int32" Name="PedidoId" Nullable="false" />
+          <Property Type="DateTime" Name="Fecha" Nullable="true" Precision="16" />
+          <Property Type="Decimal" Name="Total" Nullable="true" Precision="16" Scale="2" />
+          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="ClientesId" Nullable="true" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Ciudad" Nullable="true" MaxLength="100" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="obtener_cliente_por_id_Result">
+          <Property Type="Int32" Name="ClientesId" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Ciudad" Nullable="true" MaxLength="100" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="obtener_clientes_Result">
+          <Property Type="Int32" Name="ClientesId" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Ciudad" Nullable="true" MaxLength="100" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="obtener_pedido_por_id_Result">
+          <Property Type="Int32" Name="PedidoId" Nullable="false" />
+          <Property Type="DateTime" Name="Fecha" Nullable="true" Precision="16" />
+          <Property Type="Decimal" Name="Total" Nullable="true" Precision="16" Scale="2" />
+          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="ClientesId" Nullable="true" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Ciudad" Nullable="true" MaxLength="100" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="obtener_pedidos_Result">
+          <Property Type="Int32" Name="PedidoId" Nullable="false" />
+          <Property Type="DateTime" Name="Fecha" Nullable="true" Precision="16" />
+          <Property Type="Decimal" Name="Total" Nullable="true" Precision="16" Scale="2" />
+          <Property Type="String" Name="Descripcion" Nullable="true" MaxLength="500" />
+          <Property Type="Int32" Name="ClientesId" Nullable="true" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Ciudad" Nullable="true" MaxLength="100" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="generacion38ModelStoreContainer" CdmEntityContainer="PedidosClientesEntities">
+          <EntitySetMapping Name="Clientes">
+            <EntityTypeMapping TypeName="generacion38Model.Clientes">
+              <MappingFragment StoreEntitySet="Clientes">
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+                <ScalarProperty Name="Ciudad" ColumnName="Ciudad" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="ClientesId" ColumnName="ClientesId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Pedidos">
+            <EntityTypeMapping TypeName="generacion38Model.Pedidos">
+              <MappingFragment StoreEntitySet="Pedidos">
+                <ScalarProperty Name="ClientesId" ColumnName="ClientesId" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="PedidoId" ColumnName="PedidoId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="agregar_cliente" FunctionName="generacion38Model.Store.agregar_cliente" />
+          <FunctionImportMapping FunctionImportName="agregar_pedido" FunctionName="generacion38Model.Store.agregar_pedido" />
+          <FunctionImportMapping FunctionImportName="buscar_cliente" FunctionName="generacion38Model.Store.buscar_cliente">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="generacion38Model.buscar_cliente_Result">
+                <ScalarProperty Name="ClientesId" ColumnName="ClientesId" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Ciudad" ColumnName="Ciudad" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="buscar_pedido" FunctionName="generacion38Model.Store.buscar_pedido">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="generacion38Model.buscar_pedido_Result">
+                <ScalarProperty Name="PedidoId" ColumnName="PedidoId" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="ClientesId" ColumnName="ClientesId" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Ciudad" ColumnName="Ciudad" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="editar_cliente" FunctionName="generacion38Model.Store.editar_cliente" />
+          <FunctionImportMapping FunctionImportName="editar_pedido" FunctionName="generacion38Model.Store.editar_pedido" />
+          <FunctionImportMapping FunctionImportName="eliminar_pedido" FunctionName="generacion38Model.Store.eliminar_pedido" />
+          <FunctionImportMapping FunctionImportName="generar_reporte" FunctionName="generacion38Model.Store.generar_reporte">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="generacion38Model.generar_reporte_Result">
+                <ScalarProperty Name="PedidoId" ColumnName="PedidoId" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="ClientesId" ColumnName="ClientesId" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Ciudad" ColumnName="Ciudad" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="obtener_cliente_por_id" FunctionName="generacion38Model.Store.obtener_cliente_por_id">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="generacion38Model.obtener_cliente_por_id_Result">
+                <ScalarProperty Name="ClientesId" ColumnName="ClientesId" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Ciudad" ColumnName="Ciudad" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="obtener_clientes" FunctionName="generacion38Model.Store.obtener_clientes">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="generacion38Model.obtener_clientes_Result">
+                <ScalarProperty Name="ClientesId" ColumnName="ClientesId" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Ciudad" ColumnName="Ciudad" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="obtener_pedido_por_id" FunctionName="generacion38Model.Store.obtener_pedido_por_id">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="generacion38Model.obtener_pedido_por_id_Result">
+                <ScalarProperty Name="PedidoId" ColumnName="PedidoId" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="ClientesId" ColumnName="ClientesId" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Ciudad" ColumnName="Ciudad" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="obtener_pedidos" FunctionName="generacion38Model.Store.obtener_pedidos">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="generacion38Model.obtener_pedidos_Result">
+                <ScalarProperty Name="PedidoId" ColumnName="PedidoId" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="ClientesId" ColumnName="ClientesId" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Ciudad" ColumnName="Ciudad" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
